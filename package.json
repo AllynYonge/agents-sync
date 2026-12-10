@@ -1,0 +1,33 @@
+{
+  "name": "@yonge/agents-sync",
+  "version": "0.1.0",
+  "description": "Sync SKILL directories, MCP configs, and base instructions across Agent platforms.",
+  "type": "module",
+  "bin": {
+    "agents-sync": "./dist/src/cli.js"
+  },
+  "files": [
+    "dist/src",
+    "README.md",
+    "linker.config.example.jsonc"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test dist/test/config.test.js dist/test/linker.test.js dist/test/mcp.test.js dist/test/cli.test.js",
+    "prepublishOnly": "npm test"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.7.0"
+  },
+  "dependencies": {
+    "jsonc-parser": "^3.3.1",
+    "smol-toml": "^1.8.0"
+  }
+}
